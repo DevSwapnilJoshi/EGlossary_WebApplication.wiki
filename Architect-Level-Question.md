@@ -188,3 +188,141 @@ For migrating a legacy WebForms or Windows Forms application into **.NET Core 8,
 ✅ This Wiki page now provides a **structured, sequenced, and formatted answer** with clear sections for the interview question, approach, design patterns, and resume summary.  
 
 Would you like me to also add a **textual block diagram** showing the migration flow (Legacy → API Gateway → Modern Microservices → Angular frontend) so you can visualize the transition during interviews?
+
+
+Here’s your architecture content formatted cleanly as a **Wiki page** so you can copy it directly into documentation or Confluence:
+
+---
+
+# 🏗️ Details explanation
+## .NET Core Microservices
+
+### Repository Pattern
+- Abstracts data access logic from business logic.  
+- Each microservice (Product, Sales, Payment, Reporting, Notification) has its own repository layer to interact with SQL or NoSQL databases.  
+- Promotes testability and separation of concerns.  
+
+### Facade Pattern
+- Provides a simplified interface for complex subsystems.  
+- Example: A **Payment Facade** internally calls multiple services (Payment Gateway, Audit Logging, Notification) but exposes a single API to the frontend.  
+
+### Retry Policies (Polly)
+- Implemented at the service layer when calling third-party APIs (e.g., payment gateways).  
+- Use **Retry with Exponential Backoff** and **Circuit Breaker Pattern** to prevent cascading failures.  
+- Ensures resilience and graceful degradation.  
+
+### Authentication & Authorization
+- Use **Azure AD B2C** with JWT tokens.  
+- API Gateway validates tokens before routing requests.  
+- Claims-based authorization ensures fine-grained access control.  
+
+### API Gateway
+- **Azure API Management** acts as the gateway.  
+- Responsibilities: routing, throttling, caching, authentication offloading, logging.  
+- Enables the **Strangler Fig Pattern** during migration — legacy endpoints and new microservices coexist behind the gateway, ensuring uninterrupted user experience.  
+
+---
+
+# 🎨 Frontend (Angular)
+
+### Authentication
+- **MSAL.js** integrates with Azure AD B2C for token handling.  
+- Angular interceptors attach JWT tokens to API requests.  
+
+### Retry Policies
+- Angular HTTP interceptors implement retry logic for transient failures.  
+- Example: Retry failed API calls up to 3 times before showing error to user.  
+
+### Facade Services
+- Angular services act as facades to backend APIs.  
+- Example: **ProductService** in Angular calls multiple backend endpoints but exposes a clean API to components.  
+
+### Real-Time Updates (SignalR)
+- Angular integrates with **Azure SignalR Service** for push notifications and live dashboards.  
+- Example: Sales dashboard updates in real-time when new transactions occur.  
+
+---
+
+# 🗄️ Database Strategy
+
+### SQL Server
+- Best for transactional workloads (payments, sales, master data).  
+- Supports ACID properties, ensuring consistency for financial transactions.  
+
+### NoSQL (Optional for Reporting/Logs)
+- **Cosmos DB** or **Blob Storage** for audit logs and reporting data.  
+- Optimized for high-volume writes and flexible schema.  
+
+### Partitioning & Scaling
+- SQL: Use **sharding** or **elastic pools** for scale.  
+- Cosmos DB: Choose high-cardinality partition keys to avoid hot partitions.  
+
+### Blob Storage
+- Store large files (reports, invoices, logs).  
+- Cost-effective and scalable for unstructured data.  
+
+---
+
+# ⚡ Scalability
+
+### Vertical Scaling
+- Increase CPU/RAM for App Service instances.  
+- Suitable for short-term performance boosts.  
+
+### Horizontal Scaling
+- Add more instances via **Azure App Service** or **AKS**.  
+- Preferred for handling **500,000+ requests/day**.  
+- Auto-scaling rules based on CPU, memory, or queue length.  
+
+### Caching
+- **Redis Cache** for frequently accessed data (product catalog, user sessions).  
+- **Cache-aside pattern** ensures DB load reduction.  
+
+---
+
+# 🚀 Deployment & CI/CD
+
+### Azure DevOps Pipelines
+- Build → Test → Deploy → Monitor.  
+- Infrastructure as Code using **ARM/Bicep/Terraform**.  
+
+### Blue/Green Deployment
+- Two environments (Blue = current, Green = new).  
+- Traffic gradually shifted to Green.  
+- Rollback possible without downtime.  
+
+### Strangler Fig Pattern
+- Legacy WebForms/Windows Forms modules coexist with new .NET Core microservices.  
+- API Gateway routes requests to either legacy or modern services.  
+- Gradual replacement ensures zero disruption for users.  
+
+---
+
+# 📊 Observability & Monitoring
+
+### Application Insights
+- Centralized logging, telemetry, and distributed tracing.  
+- Correlation IDs track requests across microservices.  
+
+### Azure Monitor
+- Real-time metrics (CPU, memory, request count).  
+- Alerts for anomalies.  
+
+### Audit Logging
+- Immutable logs stored in separate DB or Blob Storage.  
+- Event sourcing ensures compliance and traceability.  
+
+---
+
+# 🔐 Security
+
+- **Authentication**: Azure AD B2C with JWT.  
+- **Authorization**: Claims-based policies.  
+- **Secrets Management**: Azure Key Vault with Managed Identity.  
+- **API Gateway Offloading**: Token validation, throttling, and logging handled centrally.  
+
+---
+
+✅ This format is **ready to paste into a Wiki page** — structured, scannable, and professional.  
+
+Would you like me to also create a **diagram version** of this (like a block architecture visual) so your Wiki has both text and visuals?
