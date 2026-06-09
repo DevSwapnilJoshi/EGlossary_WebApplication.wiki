@@ -141,3 +141,50 @@ Observability: Application Insights / Azure Monitor
 ✅ This Wiki page now gives you a **structured, copy-paste ready system design reference** with architecture overview, textual diagram, scalability practices, and deployment strategy.  
 
 Would you like me to also create a **low-level architecture section** (covering CQRS, repository pattern, retry policies, and SignalR integration details) so your Wiki page is complete for both high-level and low-level design?
+Here’s the corrected and **Wiki-style formatted page** for the migration interview question, aligned with the sequence and style of the previous architecture documentation.
+
+---
+
+# 📘 Migrating Legacy Applications to Modern .NET Core Architecture
+
+## 1. Question
+**Suppose you are tasked with migrating a legacy WebForms or Windows Forms application into modern technologies such as .NET Core 8, Angular, and Azure. How would you approach developing this project? What design patterns and architectural strategies would you apply to ensure a smooth migration, and how would you make sure existing users are not impacted during the transition?**
+
+---
+
+## 2. Answer
+
+For migrating a legacy WebForms or Windows Forms application into **.NET Core 8, Angular, and Azure**, a **phased modernization approach** ensures existing users are not affected.  
+
+- **Assessment**: Analyze the current application to separate UI, business logic, and data access layers.  
+- **Backend Modernization**: Rebuild as ASP.NET Core 8 Web APIs, exposing services in RESTful or gRPC manner.  
+- **Frontend Migration**: Reimplement in Angular SPA for a modern, responsive UI.  
+- **Authentication**: Move to Azure AD B2C with JWT tokens.  
+- **Deployment**: Use Azure App Service or Kubernetes (AKS).  
+- **Data Strategy**: Migrate transactional data to Azure SQL, reporting/audit logs to Cosmos DB or Blob Storage.  
+- **Supporting Services**: Integrate Azure Service Bus, Key Vault, and Application Insights for messaging, security, and monitoring.  
+- **User Continuity**: Apply the **Strangler Fig Pattern** — run legacy and new modules side by side, gradually routing users to the modern stack until full cutover is complete.  
+
+---
+
+## 3. Design Patterns to Mention
+
+- **Strangler Fig Pattern** → Gradual migration without disrupting existing users.  
+- **Repository + Unit of Work** → Clean data access abstraction.  
+- **CQRS + Mediator** → Scalability and separation of read/write operations.  
+- **Dependency Injection** → Loose coupling and testability.  
+- **Adapter Pattern** → Bridge legacy components with new APIs during transition.  
+- **Observer / Publisher-Subscriber** → Event-driven communication via Azure Service Bus/Event Grid.  
+
+---
+
+## 4. Resume-Friendly Summary
+
+**Short Line for Resume**:  
+*Led migration of legacy WebForms/Windows Forms application to .NET Core 8 microservices with Angular frontend and Azure deployment, applying Strangler Fig, CQRS, and Repository patterns to ensure zero disruption for existing users.*
+
+---
+
+✅ This Wiki page now provides a **structured, sequenced, and formatted answer** with clear sections for the interview question, approach, design patterns, and resume summary.  
+
+Would you like me to also add a **textual block diagram** showing the migration flow (Legacy → API Gateway → Modern Microservices → Angular frontend) so you can visualize the transition during interviews?
