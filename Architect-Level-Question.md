@@ -326,3 +326,222 @@ Here’s your architecture content formatted cleanly as a **Wiki page** so you c
 ✅ This format is **ready to paste into a Wiki page** — structured, scannable, and professional.  
 
 Would you like me to also create a **diagram version** of this (like a block architecture visual) so your Wiki has both text and visuals?
+
+
+Here’s your **30 scenario-based architecture Q&A** formatted as a professional **Wiki page**. It’s structured for clarity, easy navigation, and ready to copy into documentation or Confluence:
+
+---
+
+# 📘 .NET Core, Angular & Azure Architecture – Scenario Q&A
+
+---
+
+## 1. Migrating Legacy WebForms/Windows Forms to .NET Core 8, Angular, and Azure
+- Use **Strangler Fig Pattern**: keep legacy modules running while gradually introducing .NET Core microservices and Angular frontend.  
+- Place an **API Gateway** in front to route requests between old and new systems.  
+- Authentication via **Azure AD B2C** ensures seamless user login.  
+- Stage data migration (reporting & audit logs first) to avoid downtime.  
+
+---
+
+## 2. Designing Microservices for Transactional & Reporting Workloads
+- Decompose into services: Product, Sales/Payment, User, Reporting, Audit Logging, Notification.  
+- Use **Repository Pattern**, **Facade Pattern**, and **CQRS**.  
+- Reporting DB fed via **ETL/CDC pipelines**.  
+
+---
+
+## 3. Handling 500,000 Requests/Day in Azure
+- Scale horizontally with **Azure App Service/AKS**.  
+- Use **Redis Cache** for hot data.  
+- Async workloads via **Service Bus/Event Grid**.  
+- Apply **Bulkhead + Circuit Breaker Patterns**.  
+
+---
+
+## 4. Ensuring Data Consistency Across Microservices
+- Use **Saga Pattern** for distributed transactions.  
+- Compensating actions handle rollbacks.  
+- Eventual consistency for non-critical ops.  
+- Idempotency keys prevent duplicates.  
+
+---
+
+## 5. Implementing Audit Logging in a Distributed System
+- Adopt **Event Sourcing**.  
+- Immutable events stored in Audit DB/Blob Storage.  
+- Logs captured asynchronously via **Service Bus/Event Grid**.  
+
+---
+
+## 6. Caching Strategies for High-Traffic APIs
+- **Cache-Aside Pattern** with Redis.  
+- In-memory cache for small datasets.  
+- Distributed cache for shared state.  
+
+---
+
+## 7. Retry Policies for Third-Party Payment Gateways
+- Use **Polly Retry Policy** with exponential backoff.  
+- Combine with **Circuit Breaker Pattern**.  
+- Ensure **idempotency** with transaction IDs.  
+
+---
+
+## 8. Designing Reporting Services Without Impacting Transactions
+- Apply **CQRS**: transactional DB for writes, reporting DB for reads.  
+- Feed reporting DB via **ETL/CDC pipelines**.  
+
+---
+
+## 9. Push Notifications with SignalR in Azure
+- Use **Azure SignalR Service**.  
+- Notifications triggered by **Service Bus/Event Grid**.  
+- Angular frontend subscribes via SignalR client.  
+
+---
+
+## 10. Securing Microservices with Azure AD & JWT
+- Authentication via **Azure AD B2C**.  
+- API Gateway validates JWT tokens.  
+- Claims-based authorization.  
+- Secrets in **Azure Key Vault**.  
+
+---
+
+## 11. Handling Hot Partitions in SQL Server/Cosmos DB
+- SQL: **Sharding/Partitioning**.  
+- Cosmos DB: choose **high-cardinality partition keys**.  
+
+---
+
+## 12. Circuit Breaker Patterns in .NET Core
+- Implement with **Polly**.  
+- Circuit opens after repeated failures.  
+- Auto-recovery after cooldown.  
+
+---
+
+## 13. CI/CD Pipeline for Microservices in Azure DevOps
+- Stages: Build → Test → Deploy → Monitor.  
+- Use **Infrastructure as Code** (ARM/Bicep/Terraform).  
+- Canary/Blue-Green deployments.  
+
+---
+
+## 14. Blue/Green Deployment in Azure App Service
+- Maintain **Blue (current)** and **Green (new)** environments.  
+- Gradually shift traffic.  
+- Rollback easily if issues occur.  
+
+---
+
+## 15. Monitoring Microservices with Application Insights
+- Enable **distributed tracing**.  
+- Use **correlation IDs** across services.  
+- Centralized logging for exceptions & metrics.  
+
+---
+
+## 16. Designing a Scalable Notification Service
+- Use **Publisher-Subscriber Pattern** with Event Grid.  
+- Deliver via **SignalR**.  
+- Scale horizontally with App Service.  
+
+---
+
+## 17. Rate Limiting in APIs
+- Implement at **API Gateway**.  
+- Strategies: Fixed Window, Sliding Window, Token Bucket.  
+
+---
+
+## 18. Multi-Tenant SaaS in Azure
+- Option 1: **Per-tenant DB** for isolation.  
+- Option 2: **Shared DB with tenant ID**.  
+- Authentication via **Azure AD B2C**.  
+
+---
+
+## 19. Handling Schema Changes in Microservices DBs
+- Use **Expand and Contract Pattern**.  
+- Apply **EF Core migrations**.  
+- Ensure backward compatibility.  
+
+---
+
+## 20. Distributed Transactions Across Microservices
+- Avoid 2PC.  
+- Use **Saga Pattern** with compensating transactions.  
+
+---
+
+## 21. Disaster Recovery in Azure
+- **Geo-replication** for databases.  
+- Multi-region deployment with **Traffic Manager**.  
+- **Active-Passive Failover Pattern**.  
+
+---
+
+## 22. Global Distribution for Applications
+- Use **Azure Front Door/Traffic Manager**.  
+- Deploy services in multiple regions.  
+- CDN for static content.  
+
+---
+
+## 23. Real-Time Reporting Dashboard
+- Use **SignalR** for live updates.  
+- Event Grid triggers updates.  
+- Angular frontend subscribes to events.  
+
+---
+
+## 24. Secure Secret Management in Azure Functions
+- Store secrets in **Azure Key Vault**.  
+- Access via **Managed Identity**.  
+
+---
+
+## 25. Payment Service with Retry & Idempotency
+- Retry with exponential backoff.  
+- Use **idempotency keys**.  
+
+---
+
+## 26. Message Ordering in Azure Service Bus
+- Use **Sessions** to preserve order.  
+- Each session = ordered message stream.  
+
+---
+
+## 27. Scalable Audit Logging Service
+- Use **Event Sourcing**.  
+- Store in separate DB/Blob Storage.  
+- Apply **CQRS** for audit queries.  
+
+---
+
+## 28. Vertical vs Horizontal Scaling in Azure App Service
+- Vertical: increase CPU/RAM.  
+- Horizontal: add more instances.  
+- Prefer horizontal for elasticity.  
+
+---
+
+## 29. Resilient API Gateway Strategy
+- Use **Azure API Management**.  
+- Apply throttling, caching, retries, authentication offloading.  
+
+---
+
+## 30. Observability & Traceability Across Microservices
+- Use **Application Insights + Azure Monitor**.  
+- Correlation IDs track requests.  
+- Centralized logging + distributed tracing.  
+
+---
+
+✅ This Wiki format is **ready to paste** into your documentation. It’s structured by scenario, with patterns and Azure services highlighted for quick reference.  
+
+Would you like me to also prepare a **visual architecture diagram** summarizing these 30 scenarios into one enterprise-grade blueprint?
