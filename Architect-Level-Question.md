@@ -193,6 +193,8 @@ Would you like me to also add a **textual block diagram** showing the migration 
 Here’s your architecture content formatted cleanly as a **Wiki page** so you can copy it directly into documentation or Confluence:
 
 ---
+<img width="1024" height="1536" alt="Copilot_20260609_175244" src="https://github.com/user-attachments/assets/1db2a23e-5b13-43ee-8fca-74f967731a33" />
+
 
 # 🏗️ Details explanation
 ## .NET Core Microservices
