@@ -153,7 +153,3 @@ END CATCH;
 ```
 
 ---
-
-👉 This format is clean, structured, and easy to paste into Confluence, GitHub Wiki, or internal documentation.  
-
-Would you like me to also prepare a **side‑by‑side comparison table** (CTE vs Subquery vs Table Variable) so you can present trade‑offs clearly during interviews?
